@@ -1,0 +1,4 @@
+# Não vai para a Vercel: servidor local de IA (desligada no lançamento) e arquivos de desenvolvimento
+server/
+serve.ps1
+README.md
