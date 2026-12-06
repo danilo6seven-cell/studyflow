@@ -2,14 +2,13 @@
    Três modos, todos usando SOMENTE os conteúdos cadastrados pelo estudante:
    - Autoavaliação: 3 perguntas por conteúdo sobre o quanto você domina (funciona sem internet).
    - Minhas perguntas: perguntas e respostas que o próprio estudante cadastra (funciona sem internet).
-   - Perguntas com IA: múltipla escolha geradas por um servidor de IA (ver ai.js).
-     DESLIGADO TEMPORARIAMENTE para o lançamento. Para religar: AI_ENABLED = true aqui
-     e descomente o <script src="assets/js/ai.js"> no index.html.
+   - Perguntas com IA: múltipla escolha geradas pelo Gemini, do Google (ver ai.js e api/ai.mjs).
+     Para desligar: AI_ENABLED = false aqui.
    Ao terminar, o resultado é corrigido, explicado e atualiza as prioridades do cronograma. */
 (function () {
   'use strict';
 
-  const AI_ENABLED = false;
+  const AI_ENABLED = true;
   const SF = window.SF, U = SF.u, ui = SF.ui, E = SF.prep;
   const state = { quiz: null, aiLoading: false, aiError: '' };
 
@@ -196,7 +195,7 @@
     if (state.aiLoading) aiBody = '<p class="muted" role="status">Gerando perguntas sobre os seus conteúdos…</p>';
     else if (!st) aiBody = '<p class="muted" role="status">Verificando se há um servidor de IA configurado…</p>';
     else if (!st.available) {
-      aiBody = '<p class="muted">' + U.esc(st.reason) + ' Para gerar perguntas automaticamente, o app precisa de um pequeno servidor que guarde a chave da API com segurança. A chave nunca fica no navegador. Veja a seção "Integração com IA" no README.</p>' +
+      aiBody = '<p class="muted">' + U.esc(st.reason) + ' As perguntas com IA funcionam no endereço publicado do StudyFlow. Enquanto isso, use a autoavaliação ou as suas próprias perguntas.</p>' +
         '<button type="button" class="btn btn-secondary" disabled>' + ui.icon('target') + 'IA não configurada</button>';
     } else {
       aiBody = '<form id="ai-form" class="stack" style="gap:12px"><div class="chip-wrap">' + topicChecks + '</div>' +
@@ -204,7 +203,7 @@
         [5, 10, 15].map((n) => '<option value="' + n + '"' + (n === 10 ? ' selected' : '') + '>' + n + ' perguntas</option>').join('') + '</select></div></div>' +
         (state.aiError ? '<p class="form-error">' + U.esc(state.aiError) + '</p>' : '') +
         '<div><button type="button" class="btn btn-primary" data-action="quiz-ai" data-plan="' + p.id + '">' + ui.icon('target') + 'Gerar perguntas com IA</button></div>' +
-        '<p class="hint">As perguntas são pedidas só sobre os conteúdos marcados. Respostas fora da lista são descartadas.</p></form>';
+        '<p class="hint">As perguntas são geradas pelo Gemini, do Google. Só o nome da matéria e dos conteúdos marcados são enviados, nada mais dos seus dados. Respostas fora da lista são descartadas. A IA pode errar: confira com o seu material.</p></form>';
     }
 
     const byTopic = p.topics.map((t) => {
