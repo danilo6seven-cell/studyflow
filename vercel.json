@@ -1,7 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "functions": {
+    "api/ai.mjs": { "maxDuration": 60 }
+  },
   "rewrites": [
+    { "source": "/api/ai/:route", "destination": "/api/ai?route=:route" },
     { "source": "/assets/css/:file", "destination": "/:file" },
     { "source": "/assets/js/:file", "destination": "/:file" }
   ],
