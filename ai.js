@@ -8,9 +8,10 @@
                             → { "questions": [{ "topicId": "...", "question": "...", "options": ["a","b","c","d"],
                                                 "correctIndex": 0, "explanation": "..." }] }
 
-   Esse servidor está em server/server.mjs (veja o README). Ele só responde "available: true" quando
-   tem uma credencial da Anthropic configurada. Sem ele (serve.ps1 ou file://), o app mostra que a IA
-   não está configurada e oferece os simulados que funcionam sem IA. */
+   Na Vercel, quem responde é a função api/ai.mjs (Gemini, plano grátis), que só diz "available: true"
+   quando a GEMINI_API_KEY está configurada. Localmente, server/server.mjs faz o mesmo com a Anthropic.
+   Sem servidor (serve.ps1 ou file://), o app mostra que a IA não está configurada e oferece os
+   simulados que funcionam sem IA. */
 (function () {
   'use strict';
 
